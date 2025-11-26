@@ -1,0 +1,93 @@
+#include <iostream>
+using namespace std;
+
+#define MAX 5
+
+int main() {
+    int queue[MAX];
+    int front = -1, rear = -1;
+
+    // Fungsi cek kosong
+    auto isEmpty = [&]() {
+        return front == -1;
+    };
+
+    // Fungsi cek penuh
+    auto isFull = [&]() {
+        return (front == 0 && rear == MAX - 1) || (rear + 1 == front);
+    };
+
+    // ENQUEUE
+    auto enqueue = [&](int value) {
+        if (isFull()) {
+            cout << "Queue penuh!\n";
+            return;
+        }
+
+        // kalau masih kosong
+        if (front == -1)
+            front = rear = 0;
+        else
+            rear = (rear + 1) % MAX; // bergerak melingkar
+
+        queue[rear] = value;
+        cout << "Enqueue " << value << endl;
+    };
+
+    // DEQUEUE
+    auto dequeue = [&]() {
+        if (isEmpty()) {
+            cout << "Queue kosong!\n";
+            return -1;
+        }
+
+        int value = queue[front];
+
+        // kalau cuma 1 data
+        if (front == rear)
+            front = rear = -1;
+        else
+            front = (front + 1) % MAX;
+
+        return value;
+    };
+
+    // DISPLAY
+    auto display = [&]() {
+        if (isEmpty()) {
+            cout << "Queue kosong!\n";
+            return;
+        }
+
+        cout << "Isi Queue: ";
+        int i = front;
+        while (true) {
+            cout << queue[i] << " ";
+            if (i == rear) break;
+            i = (i + 1) % MAX;
+        }
+        cout << endl;
+    };
+
+    // Contoh penggunaan
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+    enqueue(40);
+    enqueue(50);
+    enqueue(60);  // penuh
+
+    display();
+
+    cout << "Dequeue: " << dequeue() << endl;
+    cout << "Dequeue: " << dequeue() << endl;
+
+    display();
+
+    enqueue(70);
+    enqueue(80);
+
+    display();
+
+    return 0;
+}
