@@ -1,2 +1,2 @@
-# STRUKTUR-DATA-CIRCUAL-QUEUE-
-circual queue c++
+# STRUKTUR-DATA-CIRCULAR-QUEUE-
+circular queue c++
